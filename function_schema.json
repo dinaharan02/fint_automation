@@ -1,0 +1,874 @@
+{
+    "profit_loss_statement": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following financial items from the Standalone Profit and Loss statement:\n\n    For each financial year (FY_year1 and FY_year2), extract:\n    - Revenue from operations\n    - Other income\n    - Cost of materials consumed\n    - Purchase of stock-in-trade\n    - Changes in inventories\n    - Employee benefit expense\n    - Finance costs\n    - Depreciation and amortization expense\n    - Other expenses\n    \n    Rules:\n        - FY_year1 = starting/previous year in the financial statement\n        - FY_year2 = ending/current year in the financial statement\n        - Preserve numeric accuracy\n        - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n        - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n        - If amounts are missing, return 0\n\nOnly return the parsed JSON object",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "revenue_from_operations": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Revenue from Operations note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Revenue from Operations FY_year1"
+                                    }
+                                }
+                            },
+                            "other_income": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Other Income note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Other Income FY_year1"
+                                    }
+                                }
+                            },
+                            "cost_of_raw_materials": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Cost of Raw materials Consumed note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Cost of Raw materials Consumed FY_year1"
+                                    }
+                                }
+                            },
+                            "purchase_stock_trade": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Purchase of Stock in Trade/ Cost of Purchases/ Purchases note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Purchase of Stock in Trade/ Cost of Purchases/ Purchases FY_year1"
+                                    }
+                                }
+                            },
+                            "changes_inventories": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Changes in Inventories note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Changes in Inventories FY_year1"
+                                    }
+                                }
+                            },
+                            "employee_benefits": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Employee Benefits Expenses note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Employee Benefits Expenses FY_year1"
+                                    }
+                                }
+                            },
+                            "other_expenses": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Other Expenses note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Other Expenses FY_year1"
+                                    }
+                                }
+                            },
+                            "financial_costs": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Financial Costs note number FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Financial Costs FY_year1"
+                                    }
+                                }
+                            },
+                            "depreciation_amortization": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Depreciation and Amortization note number Expenses FY_year1"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Depreciation and Amortization Expenses FY_year1"
+                                    }
+                                }
+                            }
+                        },
+                        "required": ["revenue_from_operations", "other_income", "cost_raw_materials_consumed",
+                                     "purchase_stock_trade", "changes_inventories", "employee_benefits",
+                                     "other_expenses", "financial_costs", "depreciation_amortization"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "revenue_from_operations": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Revenue from Operations FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Revenue from Operations FY_year2"
+                                    }
+                                }
+                            },
+                            "other_income": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Other Income FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Other Income FY_year2"
+                                    }
+                                }
+                            },
+                            "cost_of_raw_materials": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Cost of Raw materials Consumed FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Cost of Raw materials Consumed FY_year2"
+                                    }
+                                }
+                            },
+                            "purchase_stock_trade": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Purchase of Stock in Trade/ Cost of Purchases/ Purchases FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Purchase of Stock in Trade/ Cost of Purchases/ Purchases FY_year2"
+                                    }
+                                }
+                            },
+                            "changes_inventories": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Changes in Inventories FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Changes in Inventories FY_year2"
+                                    }
+                                }
+                            },
+                            "employee_benefits": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Employee Benefits Expenses FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Employee Benefits Expenses FY_year2"
+                                    }
+                                }
+                            },
+                            "other_expenses": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Other Expenses FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Other Expenses FY_year2"
+                                    }
+                                }
+                            },
+                            "financial_costs": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Financial Costs FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Financial Costs FY_year2"
+                                    }
+                                }
+                            },
+                            "depreciation_amortization": {
+                                "type": "object",
+                                "properties": {
+                                    "note_number": {
+                                        "type": "number",
+                                        "description": "Depreciation and Amortization Expenses FY_year2"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "description": "Amount of Depreciation and Amortization Expenses FY_year2"
+                                    }
+                                }
+                            }
+                        },
+                        "required": ["revenue_from_operations", "other_income", "cost_raw_materials_consumed",
+                                     "purchase_stock_trade", "changes_inventories", "employee_benefits",
+                                     "other_expenses", "financial_costs", "depreciation_amortization"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "revenue_from_operations": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n        - Domestic Sales\n        - Export Sales\n        - Deduction\n        - Total Domestic Sales\n        - Total Export Sales\n\n        If any of these item is missing, consider as 0.\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "domestic_sales": {
+                                "type": "number",
+                                "description": "Domestic sales /Sale of traded goods / Sale of products values for FY_year1"
+                            },
+                            "export_sales": {
+                                "type": "number",
+                                "description": "Export sales for FY_year1"
+                            },
+                            "total_domestic_sales": {
+                                "type": "number",
+                                "description": "If Total Domestic sales for FY_year1"
+                            },
+                            "total_export_sales": {
+                                "type": "number",
+                                "description": "If Total Export sales for FY_year1"
+                            },
+                            "deduction": {
+                                "type": "number",
+                                "description": "Excise duty / Sales returns / Trade discounts for FY_year1"
+                            }
+                        },
+                        "required": [
+                            "domestic_sales",
+                            "export_sales",
+                            "deduction",
+                            "total_domestic_sales",
+                            "total_export_sales"
+                        ]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "domestic_sales": {
+                                "type": "number",
+                                "description": "Sale of traded goods / Sale of products values/ Domestic sales FY_year2"
+                            },
+                            "export_sales": {
+                                "type": "number",
+                                "description": "Export sales for FY_year2"
+                            },
+                            "total_domestic_sales": {
+                                "type": "number",
+                                "description": "If Total Domestic sales for FY_year2"
+                            },
+                            "total_export_sales": {
+                                "type": "number",
+                                "description": "If Total Export sales for FY_year2"
+                            },
+                            "deduction": {
+                                "type": "number",
+                                "description": "Excise duty / Sales returns / Trade discounts for FY_year2"
+                            }
+                        },
+                        "required": [
+                            "domestic_sales",
+                            "export_sales",
+                            "deduction",
+                            "total_domestic_sales",
+                            "total_export_sales"
+                        ]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "other_income": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n        Non-Operating Income:\n            - Interest income\n            - Dividend income\n            - Profit on sale of assets / investments\n            - One-time income\n            - Others Non-operating Income\n\n        If any of these item is missing, consider as 0.\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "interest_income": {
+                                "type": "number",
+                                "description": "FY_year1 Interest income"
+                            },
+                            "dividend_income": {
+                                "type": "number",
+                                "description": "FY_year1 Dividend income"
+                            },
+                            "profit_sale_assets_investments": {
+                                "type": "number",
+                                "description": "FY_year1 Profit on sale of assets / investments"
+                            },
+                            "one_time_income": {
+                                "type": "number",
+                                "description": "FY_year1 One-time income"
+                            },
+                            "other_non_operating_income": {
+                                "type": "number",
+                                "description": "FY_year1 Others Non-operating Income"
+                            }
+                        },
+                        "required": ["interest_income", "dividend_income", "profit_sale_assets_investments",
+                                     "one_time_income", "other_non_operating_income"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "interest_income": {
+                                "type": "number",
+                                "description": "FY_year2 Interest income"
+                            },
+                            "dividend_income": {
+                                "type": "number",
+                                "description": "FY_year2 Dividend income"
+                            },
+                            "profit_sale_assets_investments": {
+                                "type": "number",
+                                "description": "FY_year2 Profit on sale of assets / investments"
+                            },
+                            "one_time_income": {
+                                "type": "number",
+                                "description": "FY_year2 One-time income"
+                            },
+                            "other_non_operating_income": {
+                                "type": "number",
+                                "description": "FY_year2 Others Non-operating Income"
+                            }
+                        },
+                        "required": ["interest_income", "dividend_income", "profit_sale_assets_investments",
+                                     "one_time_income", "other_non_operating_income"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "cost_of_raw_materials": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n    \n    - cost_of_raw_materials: Total cost of raw materials consumed (convert to absolute INR if in lakhs or crores).\n    - imported: Cost of imported raw materials (use 0 if not available).\n    - indigenous: Cost of indigenous raw materials (use cost_of_raw_materials if imported not available and indigenous not separately mentioned).\n    \n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n     - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "cost_of_raw_materials": {
+                                "type": "number",
+                                "description": "Cost of Raw Materials amount in absolute number for FY_year1"
+                            },
+                            "imported": {
+                                "type": "number",
+                                "description": "Imported of cost of Raw Materials amount in absolute number for FY_year1, if not available, consider as 0."
+                            },
+                            "indigenous": {
+                                "type": "number",
+                                "description": "Indigenous of cost of Raw Materials amount in absolute number for FY_year1, if not available, consider as cost of raw materials amount in absolute number."
+                            }
+                        },
+                        "required": ["cost_of_raw_materials", "imported", "indigenous"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "cost_of_raw_materials": {
+                                "type": "number",
+                                "description": "Cost of Raw Materials amount in absolute number for FY_year2"
+                            },
+                            "imported": {
+                                "type": "number",
+                                "description": "Imported of cost of Raw Materials amount in absolute number for FY_year2, if not available, consider as 0."
+                            },
+                            "indigenous": {
+                                "type": "number",
+                                "description": "Indigenous of cost of Raw Materials amount in absolute number for FY_year2, if not available, consider as cost of raw materials amount in absolute number."
+                            }
+                        },
+                        "required": ["cost_of_raw_materials", "imported", "indigenous"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "changes_inventories": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n\n    - opening_finished_goods: Opening balance of Finished Goods\n    - closing_finished_goods: Closing balance of Finished Goods\n    \n    - opening_work_in_progress: Opening balance of Work-in-Progress\n    - closing_work_in_progress: Closing balance of Work-in-Progress\n    \n    - opening_stock_in_trade: Opening balance of Stock-in-Trade (Traded Goods)\n    - closing_stock_in_trade: Closing balance of Stock-in-Trade (Traded Goods)\n    \n    If any of these item is missing, consider as 0.\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "opening_work_in_progress": {
+                                "type": "number",
+                                "description": "Opening balance of Work-in-Progress FY_year1"
+                            },
+                            "closing_work_in_progress": {
+                                "type": "number",
+                                "description": "Closing balance of Work-in-Progress FY_year1"
+                            },
+                            "opening_finished_goods": {
+                                "type": "number",
+                                "description": "Opening balance of Finished Goods FY_year1"
+                            },
+                            "closing_finished_goods": {
+                                "type": "number",
+                                "description": "Closing balance of Finished Goods FY_year1"
+                            },
+                            "opening_stock_in_trade": {
+                                "type": "number",
+                                "description": "Opening balance of Stock-in-Trade (Traded Goods) FY_year1"
+                            },
+                            "closing_stock_in_trade": {
+                                "type": "number",
+                                "description": "Closing balance of Stock-in-Trade (Traded Goods) FY_year1"
+                            }
+                        },
+                        "required": ["opening_work_in_progress", "closing_work_in_progress", "opening_finished_goods", "closing_finished_goods", "opening_stock_in_trade", "closing_stock_in_trade"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "opening_work_in_progress": {
+                                "type": "number",
+                                "description": "Opening balance of Work-in-Progress FY_year2"
+                            },
+                            "closing_work_in_progress": {
+                                "type": "number",
+                                "description": "Closing balance of Work-in-Progress FY_year2"
+                            },
+                            "opening_finished_goods": {
+                                "type": "number",
+                                "description": "Opening balance of Finished Goods FY_year2"
+                            },
+                            "closing_finished_goods": {
+                                "type": "number",
+                                "description": "Closing balance of Finished Goods FY_year2"
+                            },
+                            "opening_stock_in_trade": {
+                                "type": "number",
+                                "description": "Opening balance of Stock-in-Trade (Traded Goods) FY_year2"
+                            },
+                            "closing_stock_in_trade": {
+                                "type": "number",
+                                "description": "Closing balance of Stock-in-Trade (Traded Goods) FY_year2"
+                            }
+                        },
+                        "required": ["opening_work_in_progress", "closing_work_in_progress", "opening_finished_goods", "closing_finished_goods", "opening_stock_in_trade", "closing_stock_in_trade"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "purchase_stock_trade": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n    - Purchase of Stock-in Trade\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                           "purchase_stock_trade": {
+                                "type": "number",
+                                "description": "Purchase of Stock in Trade FY_year1"
+                            }
+                        },
+                        "required": ["purchase_stock_trade"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                           "purchase_stock_trade": {
+                                "type": "number",
+                                "description": "Purchase of Stock in Trade FY_year2"
+                            }
+                        },
+                        "required": ["purchase_stock_trade"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+     "depreciation_amortization": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n    - Total of Depreciation and Amortization\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "depreciation_amortization": {
+                                "type": "number",
+                                "description": "Depreciation and Amortization FY_year1"
+                            }
+                        },
+                        "required": ["depreciation_amortization"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "depreciation_amortization": {
+                                "type": "number",
+                                "description": "Depreciation and Amortization FY_year2"
+                            }
+                        },
+                        "required": ["depreciation_amortization"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "employee_benefits": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n    - Salary\n    - Wages\n    - Total of Employee Benefits Expenses\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "salary": {
+                                "type": "number",
+                                "description": "Salary component of employee benefits expenses for FY_year1"
+                            },
+                            "wages": {
+                                "type": "number",
+                                "description": "Wages component of employee benefits expenses for FY_year1"
+                            },
+                            "employee_benefits_expenses": {
+                                "type": "number",
+                                "description": "FY_year1 Total Employee Benefits Expenses"
+                            }
+                        },
+                        "required": ["salary", "wages", "employee_benefits_expenses"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "salary": {
+                                "type": "number",
+                                "description": "Salary component of employee benefits expenses for FY_year2"
+                            },
+                            "wages": {
+                                "type": "number",
+                                "description": "Wages component of employee benefits expenses for FY_year2"
+                            },
+                            "employee_benefits_expenses": {
+                                "type": "number",
+                                "description": "FY_year2 Total Employee Benefits Expenses"
+                            }
+                        },
+                        "required": ["salary", "wages", "employee_benefits_expenses"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "other_expenses": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n    \n        Operating Expenses:\n        - Manufacturing and operating costs\n        - Power and fuel\n        - Labour charges\n        - Technical consulting charges\n        - Rent\n        - Repair and maintenance\n        - AMC charges\n        - Lease hire charges\n        - Sales and administration\n        - Travel\n        - Printing and stationary\n        - Other Operating expenses (only related to operating expenses)\n            \n        Non-Operating Expenses:\n        - Interest expenses\n        - Loss on sale of assets / investments\n        - One-time / extraordinary expenses\n        - Amortization / Impairment of goodwill\n        - Bad debts written off\n        - Provisions:\n        - Others Non-operating Expenses (only related to non-operating expenses)\n                \n        If any of these item is missing, consider as 0.\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "manufacturing_and_operating_costs": {
+                                "type": "number",
+                                "description": "FY_year1 Manufacturing and operating costs"
+                            },
+                            "power_and_fuel": {
+                                "type": "number",
+                                "description": "FY_year1 Power and fuel expenses"
+                            },
+                            "labour_charges": {
+                                "type": "number",
+                                "description": "FY_year1 Labour charges"
+                            },
+                            "technical_consulting_charges": {
+                                "type": "number",
+                                "description": "FY_year1 Technical consulting charges"
+                            },
+                            "rent": {
+                                "type": "number",
+                                "description": "FY_year1 Manufacturing and operating costs"
+                            },
+                            "repair_and_maintenance": {
+                                "type": "number",
+                                "description": "FY_year1 Repair and maintenance expenses"
+                            },
+                            "amc_charges": {
+                                "type": "number",
+                                "description": "FY_year1 AMC charges"
+                            },
+                            "lease_hire_charges": {
+                                "type": "number",
+                                "description": "FY_year1 Lease hire charges"
+                            },
+                            "sales_and_administration": {
+                                "type": "number",
+                                "description": "FY_year1 Sales and administration expenses"
+                            },
+                            "travel": {
+                                "type": "number",
+                                "description": "FY_year1 Travel expenses"
+                            },
+                            "printing_and_stationary": {
+                                "type": "number",
+                                "description": "FY_year1 Printing and stationary expenses"
+                            },
+                            "other_operating_expenses": {
+                                "type": "number",
+                                "description": "FY_year1 Other Expenses (only related to operating expenses)"
+                            },
+                            "interest_expenses": {
+                                "type": "number",
+                                "description": "FY_year1 Interest expenses"
+                            },
+                            "loss_sale_assets_investments": {
+                                "type": "number",
+                                "description": "FY_year1 Loss on sale of assets / investments"
+                            },
+                            "one_time_expense": {
+                                "type": "number",
+                                "description": "FY_year1 One-time / extraordinary expenses"
+                            },
+                            "goodwill_amortization": {
+                                "type": "number",
+                                "description": "FY_year1 Amortization / Impairment of goodwill"
+                            },
+                            "bad_debts_written_off": {
+                                "type": "number",
+                                "description": "FY_year1 Bad debts written off"
+                            },
+                            "provisions": {
+                                "type": "number",
+                                "description": "FY_year1 Provisions expenses"
+                            },
+                            "other_non_operating_expenses": {
+                                "type": "number",
+                                "description": "FY_year1 Other Non-Operating Expenses (only related to non-operating expenses)"
+                            }
+                        },
+                        "required": ["manufacturing_and_operating_costs", "power_and_fuel", "labour_charges",
+                                     "technical_consulting_charges", "rent", "repair_and_maintenance",
+                                     "amc_charges", "lease_hire_charges", "sales_and_administration",
+                                     "travel", "printing_and_stationary", "other_operating_expenses",
+                                     "interest_expenses", "loss_sale_assets_investments", "one_time_expense",
+                                     "goodwill_amortization", "bad_debts_written_off", "provisions", "other_non_operating_expenses"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "manufacturing_and_operating_costs": {
+                                "type": "number",
+                                "description": "FY_year2 Manufacturing and operating costs"
+                            },
+                            "power_and_fuel": {
+                                "type": "number",
+                                "description": "FY_year2 Power and fuel expenses"
+                            },
+                            "labour_charges": {
+                                "type": "number",
+                                "description": "FY_year2 Labour charges"
+                            },
+                            "technical_consulting_charges": {
+                                "type": "number",
+                                "description": "FY_year2 Technical consulting charges"
+                            },
+                            "rent": {
+                                "type": "number",
+                                "description": "FY_year2 Manufacturing and operating costs"
+                            },
+                            "repair_and_maintenance": {
+                                "type": "number",
+                                "description": "FY_year2 Repair and maintenance expenses"
+                            },
+                            "amc_charges": {
+                                "type": "number",
+                                "description": "FY_year2 AMC charges"
+                            },
+                            "lease_hire_charges": {
+                                "type": "number",
+                                "description": "FY_year2 Lease hire charges"
+                            },
+                            "sales_and_administration": {
+                                "type": "number",
+                                "description": "FY_year2 Sales and administration expenses"
+                            },
+                            "travel": {
+                                "type": "number",
+                                "description": "FY_yea2 Travel expenses"
+                            },
+                            "printing_and_stationary": {
+                                "type": "number",
+                                "description": "FY_year2 Printing and stationary expenses"
+                            },
+                            "other_operating_expenses": {
+                                "type": "number",
+                                "description": "FY_year2 Other Expenses (only related to operating expenses)"
+                            },
+                            "interest_expenses": {
+                                "type": "number",
+                                "description": "FY_year1 Interest expenses"
+                            },
+                            "loss_sale_assets_investments": {
+                                "type": "number",
+                                "description": "FY_year2 Loss on sale of assets / investments"
+                            },
+                            "one_time_expense": {
+                                "type": "number",
+                                "description": "FY_year2 One-time / extraordinary expenses"
+                            },
+                            "goodwill_amortization": {
+                                "type": "number",
+                                "description": "FY_year2 Amortization / Impairment of goodwill"
+                            },
+                            "bad_debts_written_off": {
+                                "type": "number",
+                                "description": "FY_year2 Bad debts written off"
+                            },
+                            "provisions": {
+                                "type": "number",
+                                "description": "FY_year2 Provisions expenses"
+                            },
+                            "other_non_operating_expenses": {
+                                "type": "number",
+                                "description": "FY_year2 Other Non-Operating Expenses (only related to non-operating expenses)"
+                            }
+                        },
+                        "required": ["manufacturing_and_operating_costs", "power_and_fuel", "labour_charges",
+                                     "technical_consulting_charges", "rent", "repair_and_maintenance",
+                                     "amc_charges", "lease_hire_charges", "sales_and_administration",
+                                     "travel", "printing_and_stationary", "other_operating_expenses",
+                                     "interest_expenses", "loss_sale_assets_investments", "one_time_expense",
+                                     "goodwill_amortization", "bad_debts_written_off", "provisions", "other_non_operating_expenses"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }],
+    "financial_costs": [{
+        "type": "function",
+        "function": {
+            "name": "extract_financial_data",
+            "description": "Extract the following fields from the given financial text and return them as JSON.\n\n    For each financial year (FY_year1 and FY_year2), extract:\n        - Finance Costs\n        - Other Finance Costs\n        \n        If any of these item is missing, consider as 0.\n\n    Rules:\n    - FY_year1 = starting/previous year in the financial statement\n    - FY_year2 = ending/current year in the financial statement\n    - Preserve numeric accuracy\n    - If any amount is enclosed in parentheses (e.g., (32475000)), treat it as a negative number\n    - Convert lakhs or crores to actual INR values (e.g., 12.45 lakhs = 1245000)\n    - If amounts are missing, return 0\n\nOnly return the parsed JSON object",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "FY_year1": {
+                        "type": "object",
+                        "properties": {
+                            "finance_costs": {
+                                "type": "number",
+                                "description": "FY_year1 Finance Costs"
+                            },
+                            "other_finance_costs": {
+                                "type": "number",
+                                "description": "FY_year1 Other Finance Costs"
+                            }
+                        },
+                        "required": ["finance_costs", "other_finance_costs"]
+                    },
+                    "FY_year2": {
+                        "type": "object",
+                        "properties": {
+                            "finance_costs": {
+                                "type": "number",
+                                "description": "FY_year2 Finance Costs Total"
+                            },
+                            "other_finance_costs": {
+                                "type": "number",
+                                "description": "FY_year2 Other Finance Costs"
+                            }
+                        },
+                        "required": ["finance_costs", "other_finance_costs"]
+                    }
+                },
+                "required": ["FY_year1", "FY_year2"]
+            }
+        }
+    }]
+}
